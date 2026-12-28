@@ -24,7 +24,7 @@ const getRgbFloat = (color: Color) => {
 
 const getHsl = (color: Color) => {
   const hsl = color.to('hsl').coords
-  const [h, s, l] = [Math.round(hsl[0]), Math.round(hsl[1]), Math.round(hsl[2])]
+  const [h, s, l] = [Number.isNaN(hsl[0]) ? 0 : Math.round(hsl[0]), Math.round(hsl[1]), Math.round(hsl[2])]
   return `hsl(${h}deg ${s}% ${l}% / ${color.alpha})`
 }
 
@@ -96,7 +96,7 @@ export const colorCss: Transform = {
       const {$extensions: {alpha} = {}} = token
 
       if (alpha !== undefined) {
-        return `color-mix(color-mix(in srgb, ${color}, transparent ${100 * alpha}%)`
+        return `color-mix(in srgb, ${color}, transparent ${100 * alpha}%)`
       }
 
       return color

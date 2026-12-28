@@ -20,7 +20,7 @@ export const gradientCss: Transform = {
     const stops = tokenValue
       .map(
         (stop: TokenGradient) =>
-          `${colorValueTransformer(stop.color, platform)}${stop.position ? ` ${Math.floor(stop.position * 100)}%` : ''}`,
+          `${colorValueTransformer(stop.color, platform)}${stop.position ? ` ${Math.floor((stop.position + Number.EPSILON) * 100)}%` : ''}`,
       )
       .join(', ')
     // return gradient value

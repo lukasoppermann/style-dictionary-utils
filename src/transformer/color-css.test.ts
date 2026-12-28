@@ -62,6 +62,23 @@ describe('transform: colorCss', () => {
     ).toStrictEqual(['hsl(348deg 100% 50% / 1)', 'hsl(144deg 56% 45% / 0.8)'])
   })
 
+  it('uses a zero hue for achromatic colors', () => {
+    const grays = [0, 0.5, 1].map(value => ({
+      $value: {colorSpace: 'srgb', components: [value, value, value]},
+    }))
+    expect(
+      grays.map(item => colorCss.transform(item as TransformedToken, {colorOutputFormat: 'hsl'}, {})),
+    ).toStrictEqual(['hsl(0deg 0% 0% / 1)', 'hsl(0deg 0% 50% / 1)', 'hsl(0deg 0% 100% / 1)'])
+  })
+
+  it('applies the alpha extension with a single color-mix', () => {
+    const token = {
+      $value: {colorSpace: 'srgb', components: [1, 0, 0]},
+      $extensions: {alpha: 0.4},
+    }
+    expect(colorCss.transform(token as TransformedToken, {}, {})).toBe('color-mix(in srgb, #f00, transparent 40%)')
+  })
+
   it('transforms `color` tokens to rgbFloat value', () => {
     const input = [
       {
