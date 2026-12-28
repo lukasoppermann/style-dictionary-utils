@@ -68,6 +68,14 @@ describe('transform: gradientCss', () => {
     ])
   })
 
+  it('preserves whole percentages when scaling decimal stop positions', () => {
+    const token = {
+      ...items[1],
+      $value: [0.29, 0.57, 0.58].map(position => ({color: '#f00', position})),
+    }
+    expect(gradientCss.transform(token, {}, {})).toBe('#f00 29%, #f00 57%, #f00 58%')
+  })
+
   it('transforms `gradient` tokens with angles', () => {
     const gradient = [
       {
